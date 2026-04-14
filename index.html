@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Harian Annaw 🌸</title>
+    
+    <!-- Google Fonts: Quicksand for a soft, rounded, aesthetic look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://
+
+cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        soft: {
+                            bg: '#FFFafb',
+                            card: '#FFFFFF',
+                            text: '#5B4E4D',
+                            muted: '#9CA3AF',
+                            pink: '#FFB6B9',
+
+                            peach: '#FAE3D9',
+                            mint: '#BBDED6',
+                            blue: '#8AC6D1',
+                            yellow: '#FBE8A6'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(255, 182, 185, 0.3)',
+                        'inner-soft': 'inset 0 2px 4px 0 rgba(255, 182, 185, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for aesthetic feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FAE3D9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFB6B9;
+        }
+        
+        /* Smooth transitions */
+        .task-card {
+            transition: all 0.3s ease;
+        }
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -10px rgba(255, 182, 185, 0.4);
+        }
+
+        
+        /* Checkbox styling */
+        .cbx {
+            -webkit-user-select: none;
+            user-select: none;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+        .cbx:not(:last-child) {
+            margin-right: 6px;
+        }
+        .cbx span {
+            float: left;
+            vertical-align: middle;
+            transform: translate3d(0, 0, 0);
+        }
+        .cbx span:first-child {
+            position: relative;
+
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            transform: scale(1);
+            border: 2px solid #FFB6B9;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+        .cbx span:first-child svg {
+            position: absolute;
+            top: 4px;
+            left: 3px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 16px;
+            stroke-dashoffset: 16px;
+            transition: all 0.3s ease;
+            transition-delay: 0.1s;
+            transform: translate3d(0, 0, 0);
+
+        }
+        .cbx span:last-child {
+            padding-left: 8px;
+            line-height: 24px;
+        }
+        .cbx:hover span:first-child {
+            border-color: #FFB6B9;
+        }
+        .inp-cbx {
+            position: absolute;
+            visibility: hidden;
+        }
+        .inp-cbx:checked + .cbx span:first-child {
+            background: #FFB6B9;
+            border-color: #FFB6B9;
+            animation: wave 0.4s ease;
+        }
+        .inp-cbx:checked + .cbx span:first-child svg {
+            stroke-dashoffset: 0;
+        }
+
+        .inp-cbx:checked + .cbx span:last-child {
+            text-decoration: line-through;
+            color: #9CA3AF;
+        }
+        @keyframes wave {
+            50% { transform: scale(0.9); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-soft-bg to-peach/20 text-soft-text font-sans min-h-screen pb-12 selection:bg-soft-pink selection:text-white">
+
+    <!-- Main Container -->
+    <main class="max-w-md mx-auto pt-8 px-5">
+        
+        <!-- Header Profile -->
+        <header class="flex items-center 
+
+justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-soft-text tracking-tight">Halo, Annaw! <span class="wave inline-block origin-bottom-right hover:animate-pulse">👋</span></h1>
+                <p id="currentDate" class="text-soft-muted font-medium mt-1 text-sm flex items-center gap-1">
+                    <i data-lucide="calendar" class="w-4 h-4"></i> Hari ini
+                </p>
+            </div>
+            <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-soft-pink to-soft-peach p-1 shadow-soft flex-shrink-0">
+                <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Annaw&backgroundColor=transparent" alt="Annaw Profile" class="w-full h-full rounded-full bg-white object-cover">
